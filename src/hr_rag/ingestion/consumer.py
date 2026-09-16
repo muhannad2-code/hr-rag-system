@@ -13,7 +13,10 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from kafka import KafkaConsumer, KafkaProducer
-from kafka.errors import NoBrokersAvailable
+try:  # kafka-python < 3.0
+    from kafka.errors import NoBrokersAvailable
+except ImportError:  # kafka-python >= 3.0 renamed this exception
+    from kafka.errors import KafkaConnectionError as NoBrokersAvailable
 from pydantic import ValidationError
 
 from ..config import settings

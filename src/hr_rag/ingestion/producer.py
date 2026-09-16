@@ -14,7 +14,12 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from kafka import KafkaProducer
-from kafka.errors import KafkaError, NoBrokersAvailable
+from kafka.errors import KafkaError
+
+try:  # kafka-python < 3.0
+    from kafka.errors import NoBrokersAvailable
+except ImportError:  # kafka-python >= 3.0 renamed this exception
+    from kafka.errors import KafkaConnectionError as NoBrokersAvailable
 
 from ..config import settings
 from ..logging_setup import get_logger
