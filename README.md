@@ -139,7 +139,7 @@ No JVM or Spark installation is needed: the lakehouse uses the `deltalake` Rust 
 ## 6. Setup
 
 ```bash
-git clone https://github.com/<your-username>/hr-rag-system.git
+git clone https://github.com/muhannad2-code/hr-rag-system.git
 cd hr-rag-system
 
 python -m venv .venv
@@ -314,6 +314,9 @@ Libraries used, as required: `kafka-python`, `deltalake`, `great-expectations`, 
 
 ## 12. Attribution
 
+## 12. Attribution
+
 - **Training programme:** Modern Data Engineering for Advanced AI Systems — SDAIA Academy, 5-day capstone, September 2026
+- **Author:** Muhannad Aljuaid — [github.com/muhannad2-code](https://github.com/muhannad2-code)
 - **SDAIA Academy on GitHub:** https://github.com/SDAIAAcademy
-- **Policy corpus:** synthetic, written for this project. It is modelled on Saudi Labour Law provisions but is not legal advice and is not any employer's real policy.
+- **Policy corpus:** synthetic, written for this project...
