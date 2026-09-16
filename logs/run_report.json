@@ -1,0 +1,179 @@
+{
+  "started_at": "2026-09-16T09:49:05.990744+00:00",
+  "mode": "no-kafka",
+  "gate_bronze": {
+    "rows": 16,
+    "passed": true,
+    "summary": "[PASS] bronze_gate: 6/6 expectations met"
+  },
+  "silver": {
+    "merge_metrics": {
+      "num_source_rows": 15,
+      "num_target_rows_inserted": 15,
+      "num_target_rows_updated": 0,
+      "initial_load": true
+    },
+    "silver_version": 0,
+    "silver_rows": 15
+  },
+  "schema_enforcement": {
+    "write_refused": true,
+    "delta_error": "Cannot cast schema, number of fields does not match: 2 vs 10"
+  },
+  "gate_silver": {
+    "rows": 15,
+    "passed": true,
+    "summary": "[PASS] silver_gate: 5/5 expectations met"
+  },
+  "gold": {
+    "aggregate_rows": 10,
+    "gold_version": 0,
+    "top_topics": [
+      {
+        "department": "hr",
+        "topic": "leave",
+        "question_count": 3,
+        "distinct_employees": 3,
+        "avg_question_length": 53.33,
+        "first_seen_at": "2026-08-30T12:44:05.102054+00:00",
+        "last_seen_at": "2026-09-09T13:44:05.102054+00:00",
+        "_aggregated_at": "2026-09-16T09:49:07.430603+00:00"
+      },
+      {
+        "department": "engineering",
+        "topic": "benefits",
+        "question_count": 2,
+        "distinct_employees": 2,
+        "avg_question_length": 38.5,
+        "first_seen_at": "2026-09-06T10:44:05.102054+00:00",
+        "last_seen_at": "2026-09-11T15:44:05.102054+00:00",
+        "_aggregated_at": "2026-09-16T09:49:07.430603+00:00"
+      },
+      {
+        "department": "finance",
+        "topic": "leave",
+        "question_count": 2,
+        "distinct_employees": 2,
+        "avg_question_length": 72.5,
+        "first_seen_at": "2026-08-28T10:44:05.102054+00:00",
+        "last_seen_at": "2026-09-15T09:44:05.102054+00:00",
+        "_aggregated_at": "2026-09-16T09:49:07.430603+00:00"
+      }
+    ]
+  },
+  "rag": {
+    "index": {
+      "documents": 6,
+      "chunks": 29,
+      "vectors_in_store": 29
+    },
+    "answers": [
+      {
+        "question_id": "Q-0001",
+        "question": "How many days of annual leave do I get as a Saudi employee?",
+        "answer": "Grounded extract from company policy (no generative model configured):\n\n[1] Saudi national employees accrue 21 working days of paid annual leave per year.\nNon-Saudi employees accrue 20 working days. Accrual begins on the first day of\nemployment and is credited monthly at 1.75 days per completed month.\n\nAn employee may carry over a maximum of 10 unused days into the following\ncalendar year. Carried-over days expire on 31 March. Balances above 10 days are\npaid out at basic salary rate in the January payroll.\n\n[2] Employees are entitled to 15 days of fully paid sick leave per calendar year.\nA medical certificate from a licensed practitioner is required for any absence\nof 3 or more consecutive days.\n\nBeyond 15 days, the next 20 days are paid at 75% of basic salary, in line with\nthe Saudi Labour Law. Absence beyond 35 days in a year requires review by the\ncompany medical officer and the HR director.\n\n[3] The company observes 15 public holidays per year following the Saudi calendar,\nincluding Eid Al-Fitr, Eid Al-Adha, Founding Day and National Day. Public\nholidays falling inside an approved annual leave period are not counted against\nthe employee's annual leave balance.\n\n[4] Annual leave must be requested through the HR portal at least 7 calendar days in\nadvance, and 14 days in advance for absences longer than 5 working days.\nRequests are approved by the line manager; conflicts within a team are resolved\nby seniority of request, not seniority of grade.",
+        "citations": [
+          "leave_policy > Annual Leave",
+          "leave_policy > Sick Leave",
+          "leave_policy > Public Holidays",
+          "leave_policy > Requesting Leave"
+        ],
+        "chunk_ids": [
+          "leave_policy::000",
+          "leave_policy::001",
+          "leave_policy::003",
+          "leave_policy::004"
+        ],
+        "generator": "extractive",
+        "candidates_considered": 10,
+        "reranked_to": 4,
+        "reranker_active": true
+      },
+      {
+        "question_id": "Q-0002",
+        "question": "How many paid sick leave days am I entitled to, and is a medical certificate required?",
+        "answer": "Grounded extract from company policy (no generative model configured):\n\n[1] Employees are entitled to 15 days of fully paid sick leave per calendar year.\nA medical certificate from a licensed practitioner is required for any absence\nof 3 or more consecutive days.\n\nBeyond 15 days, the next 20 days are paid at 75% of basic salary, in line with\nthe Saudi Labour Law. Absence beyond 35 days in a year requires review by the\ncompany medical officer and the HR director.\n\n[2] Female employees receive 10 weeks of fully paid maternity leave, which may start\nup to 4 weeks before the expected delivery date, and are entitled to a paid\nnursing hour per working day for 12 months after returning.\n\nMale employees receive 3 days of paid paternity leave, to be taken within one\nmonth of the birth.\n\n[3] Marriage leave is 3 paid days, once per employment period. Bereavement leave is\n5 paid days for a first-degree relative and 3 days for a second-degree relative.\nEmployees with two or more years of service may take 10 to 15 days of paid Hajj\nleave once during their employment.\n\n[4] Three days of unpaid emergency leave are available each year for immediate\nfamily emergencies, approved by the line manager. Unpaid leave beyond three days\nrequires HR director approval and does not accrue annual leave.",
+        "citations": [
+          "leave_policy > Sick Leave",
+          "benefits_policy > Maternity and Paternity Leave",
+          "benefits_policy > Marriage, Bereavement and Hajj",
+          "leave_policy > Emergency and Unpaid Leave"
+        ],
+        "chunk_ids": [
+          "leave_policy::001",
+          "benefits_policy::002",
+          "benefits_policy::004",
+          "leave_policy::002"
+        ],
+        "generator": "extractive",
+        "candidates_considered": 12,
+        "reranked_to": 4,
+        "reranker_active": true
+      },
+      {
+        "question_id": "Q-0003",
+        "question": "Can I carry my unused annual leave over to next year?",
+        "answer": "Grounded extract from company policy (no generative model configured):\n\n[1] Saudi national employees accrue 21 working days of paid annual leave per year.\nNon-Saudi employees accrue 20 working days. Accrual begins on the first day of\nemployment and is credited monthly at 1.75 days per completed month.\n\nAn employee may carry over a maximum of 10 unused days into the following\ncalendar year. Carried-over days expire on 31 March. Balances above 10 days are\npaid out at basic salary rate in the January payroll.\n\n[2] Three days of unpaid emergency leave are available each year for immediate\nfamily emergencies, approved by the line manager. Unpaid leave beyond three days\nrequires HR director approval and does not accrue annual leave.\n\n[3] Annual leave must be requested through the HR portal at least 7 calendar days in\nadvance, and 14 days in advance for absences longer than 5 working days.\nRequests are approved by the line manager; conflicts within a team are resolved\nby seniority of request, not seniority of grade.\n\n[4] Employees are entitled to 15 days of fully paid sick leave per calendar year.\nA medical certificate from a licensed practitioner is required for any absence\nof 3 or more consecutive days.\n\nBeyond 15 days, the next 20 days are paid at 75% of basic salary, in line with\nthe Saudi Labour Law. Absence beyond 35 days in a year requires review by the\ncompany medical officer and the HR director.",
+        "citations": [
+          "leave_policy > Annual Leave",
+          "leave_policy > Emergency and Unpaid Leave",
+          "leave_policy > Requesting Leave",
+          "leave_policy > Sick Leave"
+        ],
+        "chunk_ids": [
+          "leave_policy::000",
+          "leave_policy::002",
+          "leave_policy::004",
+          "leave_policy::001"
+        ],
+        "generator": "extractive",
+        "candidates_considered": 10,
+        "reranked_to": 4,
+        "reranker_active": true
+      },
+      {
+        "question_id": "Q-0004",
+        "question": "What are the official working hours and when does the weekend start?",
+        "answer": "Grounded extract from company policy (no generative model configured):\n\n[1] The standard working week is 40 hours across 5 days, Sunday to Thursday. Core\noffice hours are 08:00 to 16:30, which includes a 60-minute unpaid lunch break\nbetween 13:00 and 14:00 and two paid 15-minute rest breaks.\n\nFriday and Saturday are the weekend. During Ramadan the working day is reduced\nto 6 hours for all employees, 09:00 to 15:00, with no reduction in pay.\n\n[2] Employees may shift their start time between 07:00 and 09:30 with manager\napproval, provided they are available during the collaboration window of 10:00\nto 14:00 and complete 8 hours per day.\n\n[3] Salaries are paid on the 27th of each month, or the preceding working day when\nthe 27th falls on a weekend or public holiday, via the Wage Protection System.\nPayslips are published in the HR portal on the same day.\n\n[4] Female employees receive 10 weeks of fully paid maternity leave, which may start\nup to 4 weeks before the expected delivery date, and are entitled to a paid\nnursing hour per working day for 12 months after returning.\n\nMale employees receive 3 days of paid paternity leave, to be taken within one\nmonth of the birth.",
+        "citations": [
+          "working_hours_policy > Standard Hours",
+          "working_hours_policy > Flexible Start",
+          "compensation_policy > Payroll Cycle",
+          "benefits_policy > Maternity and Paternity Leave"
+        ],
+        "chunk_ids": [
+          "working_hours_policy::000",
+          "working_hours_policy::001",
+          "compensation_policy::001",
+          "benefits_policy::002"
+        ],
+        "generator": "extractive",
+        "candidates_considered": 11,
+        "reranked_to": 4,
+        "reranker_active": true
+      },
+      {
+        "question_id": "Q-0005",
+        "question": "How many days per week am I allowed to work remotely?",
+        "answer": "Grounded extract from company policy (no generative model configured):\n\n[1] Employees who have completed probation may work remotely up to 2 days per week.\nRemote days require manager approval in the HR portal and a stable internet\nconnection of at least 25 Mbps. Company laptops and monitors are provided;\npersonal devices may not be used for company data.\n\nResponse-time expectation on a remote day is 2 hours during the collaboration\nwindow. Three unexplained breaches in a quarter suspend remote eligibility for\none quarter.\n\n[2] The standard working week is 40 hours across 5 days, Sunday to Thursday. Core\noffice hours are 08:00 to 16:30, which includes a 60-minute unpaid lunch break\nbetween 13:00 and 14:00 and two paid 15-minute rest breaks.\n\nFriday and Saturday are the weekend. During Ramadan the working day is reduced\nto 6 hours for all employees, 09:00 to 15:00, with no reduction in pay.\n\n[3] New employees serve a probation period of 90 calendar days, extendable once by a\nfurther 90 days with written notice before the original period ends. During\nprobation either party may terminate the contract without notice or end of\nservice benefit.\n\nRemote work eligibility, the professional development allowance and promotion\nconsideration all begin after probation is successfully completed.\n\n[4] Employees may shift their start time between 07:00 and 09:30 with manager\napproval, provided they are available during the collaboration window of 10:00\nto 14:00 and complete 8 hours per day.",
+        "citations": [
+          "working_hours_policy > Remote Work",
+          "working_hours_policy > Standard Hours",
+          "onboarding_policy > Probation Period",
+          "working_hours_policy > Flexible Start"
+        ],
+        "chunk_ids": [
+          "working_hours_policy::002",
+          "working_hours_policy::000",
+          "onboarding_policy::000",
+          "working_hours_policy::001"
+        ],
+        "generator": "extractive",
+        "candidates_considered": 12,
+        "reranked_to": 4,
+        "reranker_active": true
+      }
+    ]
+  },
+  "finished_at": "2026-09-16T09:51:03.673679+00:00"
+}
