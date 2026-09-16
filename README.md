@@ -314,8 +314,6 @@ Libraries used, as required: `kafka-python`, `deltalake`, `great-expectations`, 
 
 ## 12. Attribution
 
-## 12. Attribution
-
 - **Training programme:** Modern Data Engineering for Advanced AI Systems — SDAIA Academy, 5-day capstone, September 2026
 - **Author:** Muhannad Aljuaid — [github.com/muhannad2-code](https://github.com/muhannad2-code)
 - **SDAIA Academy on GitHub:** https://github.com/SDAIAAcademy
