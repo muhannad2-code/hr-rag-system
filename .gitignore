@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Generated data and artefacts
+data/lakehouse/
+data/chroma/
+data/seed/
+logs/
+*.jsonl
+run_report.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Airflow local state
+airflow.db
+airflow-webserver.pid
+standalone_admin_password.txt
+logs/scheduler/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
