@@ -24,7 +24,7 @@ from .logging_setup import get_logger
 
 logger = get_logger(__name__)
 
-PRODUCER = "https://github.com/SDAIAAcademy/hr-rag-system"
+PRODUCER = "https://github.com/muhannad2-code/hr-rag-system"
 
 
 def _build_client() -> OpenLineageClient:
