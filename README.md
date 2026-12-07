@@ -2,7 +2,7 @@
 
 **An end-to-end data platform that answers employee HR questions from company policy, with every answer traceable to the clause it came from.**
 
-Completed under **Modern Data Engineering for Advanced AI Systems** — [SDAIA Academy](https://github.com/SDAIAAcademy), 5-day capstone cohort, September 2026.
+Completed under **Modern Data Engineering for AI Systems** — certificate of achievement issued by the Saudi Data and AI Authority (**SDAIA**), 13–16 September 2026. Delivered through [SDAIA Academy](https://github.com/SDAIAAcademy).
 
 ---
 
@@ -23,6 +23,8 @@ A question travels through a governed pipeline before it is answered:
 5. Every stage emits **OpenLineage** `START` / `COMPLETE` / `FAIL` events, and **Airflow** wires the whole thing together with dependencies that make the gates meaningful.
 
 ### Example
+
+*Shown with LLM generation enabled (`OPENROUTER_API_KEY` set). Without a key, the extractive generator returns the same cited policy passages verbatim — see `logs/run_report.json`.*
 
 > **Q:** How many paid sick leave days am I entitled to each year?
 >
@@ -170,7 +172,7 @@ docker compose -f docker/docker-compose.yml up -d kafka
 python scripts/generate_seed_data.py
 ```
 
-Writes 22 records to `data/seed/questions.json`: 16 valid questions (English and Arabic), one deliberate resubmission of an existing `question_id` so the `MERGE` has something to update, and 6 records that each break the contract in a different way.
+Writes 22 records to `data/seed/questions.json`: 16 valid questions (English and Arabic), one deliberate resubmission of an existing `question_id` (collapsed to one row on the way into Silver, so 16 Bronze rows become 15 unique keys), and 6 records that each break the contract in a different way.
 
 ### 7.3 Run the whole pipeline
 
@@ -195,7 +197,9 @@ STAGE 2/7  Quality gate on Bronze (blocking)
   [PASS] bronze_gate: 6/6 expectations met
 
 STAGE 3/7  Delta MERGE into Silver
-  Silver MERGE: inserted=15 updated=0 source_rows=15      # 16 Bronze rows → 15 unique keys
+  Silver: initialised table with 15 rows                  # 16 Bronze rows → 15 unique keys
+  # On later runs Silver already exists and the batch is MERGEd on question_id:
+  # Silver MERGE: inserted=… updated=… source_rows=…
 
 STAGE 4/7  Schema enforcement (failure path)
   Schema enforcement held. Delta refused the write: Cannot cast schema, number of fields does not match
@@ -294,7 +298,7 @@ All settings are read once in `src/hr_rag/config.py` from the environment. The t
 | Deliverable | Where it lives | What proves it |
 |---|---|---|
 | **Ingestion** — Kafka producer/consumer, contract validation, quarantine with reason | `src/hr_rag/ingestion/`, `src/hr_rag/contracts.py` | 6 seeded records rejected with distinct reasons, written to the quarantine Delta table and the DLQ topic |
-| **Delta Lakehouse** — Bronze/Silver/Gold, real MERGE on a business key, schema enforcement | `src/hr_rag/lakehouse/` | `Silver MERGE: inserted=… updated=…` metrics from Delta; `prove_schema_enforcement()` shows the refused write; Gold is 10 rows from 15 |
+| **Delta Lakehouse** — Bronze/Silver/Gold, real MERGE on a business key, schema enforcement | `src/hr_rag/lakehouse/` | `Silver MERGE: inserted=… updated=…` metrics from Delta on every run after the first, and `test_merge_updates_instead_of_duplicating` shows a repeated key updates rather than duplicates; `prove_schema_enforcement()` shows the refused write; Gold is 10 rows from 15 |
 | **RAG Pipeline** — chunking, embeddings, vector store, hybrid search + RRF, cross-encoder rerank, cited answers | `src/hr_rag/rag/` | `dense=8 sparse=8 fused=11 → reranked to 4`; every answer carries `document > section` citations |
 | **Orchestration** — Airflow DAG with dependencies that halt on a failed gate | `dags/hr_rag_dag.py` | Gates sit upstream of Silver, Gold and the index; `all_success` trigger rule |
 | **Quality Gate + Lineage** — Great Expectations gating, OpenLineage per stage | `src/hr_rag/quality/gate.py`, `src/hr_rag/lineage.py` | `[PASS] bronze_gate: 6/6`; `logs/lineage.jsonl` holds `START`/`COMPLETE`/`FAIL` per stage |
@@ -314,7 +318,7 @@ Libraries used, as required: `kafka-python`, `deltalake`, `great-expectations`, 
 
 ## 12. Attribution
 
-- **Training programme:** Modern Data Engineering for Advanced AI Systems — SDAIA Academy, 5-day capstone, September 2026
+- **Training programme:** Modern Data Engineering for AI Systems — Saudi Data and AI Authority (SDAIA), 13–16 September 2026
 - **Author:** Muhannad Aljuaid — [github.com/muhannad2-code](https://github.com/muhannad2-code)
 - **SDAIA Academy on GitHub:** https://github.com/SDAIAAcademy
 - **Policy corpus:** synthetic, written for this project...
